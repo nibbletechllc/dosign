@@ -1,6 +1,6 @@
 {
     'name': 'Dosign',
-    'version': '19.0.1.0.6',
+    'version': '19.0.1.0.7',
     'category': 'Productivity/Sign',
     'summary': 'Electronic document signing with PAdES sealing',
     'description': """

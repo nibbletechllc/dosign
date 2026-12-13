@@ -10,7 +10,9 @@
                 <field name="name"/>
                 <field name="reference" optional="hide"/>
                 <field name="user_id" string="Sent by" widget="many2one_avatar_user"/>
-                <field name="signer_count" string="Signers"/>
+                <field name="signer_ids" string="Signers" widget="many2many_tags"
+                       options="{'color_field': 'state_color', 'no_edit_color': True}"/>
+                <field name="signer_count" string="# Signers" optional="hide"/>
                 <field name="tag_ids" widget="many2many_tags" optional="hide"
                        options="{'color_field': 'color'}"/>
                 <field name="progress_label" string="Progress"/>
@@ -60,6 +62,10 @@
                             </div>
                             <div class="o_kanban_record_subtitle text-muted">
                                 <field name="reference"/>
+                            </div>
+                            <div class="mt-1">
+                                <field name="signer_ids" widget="many2many_tags"
+                                       options="{'color_field': 'state_color', 'no_edit_color': True}"/>
                             </div>
                             <div class="o_kanban_record_bottom mt-2">
                                 <div class="oe_kanban_bottom_left">
