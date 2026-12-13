@@ -14,6 +14,11 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
 #. module: dosign
+#: model_terms:ir.ui.view,arch_db:dosign.view_dosign_document_list
+msgid "# Signers"
+msgstr "N.º de firmantes"
+
+#. module: dosign
 #. odoo-python
 #: code:addons/dosign/models/dosign_template.py:0
 msgid "%s (copy)"
