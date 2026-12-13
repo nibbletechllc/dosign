@@ -41,6 +41,9 @@ class DosignSigner(models.Model):
         ('signed', 'Signed'),
         ('declined', 'Declined'),
     ], string='Status', default='pending', required=True, copy=False)
+    # Tag color of the signer in document lists (many2many_tags color index):
+    # grey pending, yellow viewed, green signed, red declined.
+    state_color = fields.Integer(compute='_compute_state_color')
 
     item_ids = fields.One2many('dosign.item', 'signer_id', string='Fields')
 
@@ -48,6 +51,13 @@ class DosignSigner(models.Model):
     initials_image = fields.Binary(string='Initials', copy=False)
     signed_on = fields.Datetime(string='Signed On', copy=False)
     decline_reason = fields.Text(string='Decline Reason', copy=False)
+
+    STATE_COLORS = {'pending': 0, 'viewed': 3, 'signed': 10, 'declined': 1}
+
+    @api.depends('state')
+    def _compute_state_color(self):
+        for signer in self:
+            signer.state_color = self.STATE_COLORS.get(signer.state, 0)
     ip_address = fields.Char(string='IP Address', copy=False)
     user_agent = fields.Char(string='User Agent', copy=False)
 
